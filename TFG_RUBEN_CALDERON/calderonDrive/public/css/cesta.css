@@ -1,0 +1,894 @@
+/* ==========================================
+   ESPACIADOR NAV
+   ========================================== */
+.nav-espaciador {
+  height: var(--nav-h, 80px);
+}
+
+/* ==========================================
+   MAIN
+   ========================================== */
+.cesta-main {
+  min-height: 100vh;
+  background: var(--gris-profundo);
+  padding: 3rem 2rem 6rem;
+}
+
+.cesta-contenedor {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.boton-icono.activo {
+  color: var(--dorado);
+}
+
+/* ==========================================
+   CABECERA
+   ========================================== */
+.cesta-cabecera {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+}
+
+.cesta-cabecera > div {
+  opacity: 0;
+  transform: translateX(-40px);
+  animation: cestaEntradaIzquierda 0.7s ease 0.1s forwards;
+}
+
+.cesta-etiqueta {
+  display: block;
+  font-size: var(--text-xs, 0.75rem);
+  text-transform: uppercase;
+  letter-spacing: 0.4em;
+  color: var(--dorado);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.cesta-titulo {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.92);
+  margin: 0;
+  line-height: 1.1;
+}
+
+.cesta-titulo em {
+  font-style: italic;
+  color: var(--dorado);
+}
+
+.cesta-volver {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.4);
+  text-decoration: none;
+  transition: color 0.3s ease;
+  padding-top: 0.5rem;
+  opacity: 0;
+  transform: translateX(40px);
+  animation: cestaEntradaDerecha 0.7s ease 0.1s forwards;
+}
+
+.cesta-volver:hover {
+  color: var(--dorado);
+}
+
+.cesta-volver .material-symbols-outlined {
+  font-size: 16px;
+}
+
+@keyframes cestaEntradaIzquierda {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes cestaEntradaDerecha {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ==========================================
+   ESTADO VACÍO
+   ========================================== */
+.cesta-vacia {
+  text-align: center;
+  padding: 6rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.cesta-vacia .material-symbols-outlined {
+  font-size: 4rem;
+  color: rgba(212, 160, 23, 0.3);
+}
+
+.cesta-vacia h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.5);
+  margin: 0;
+}
+
+.cesta-vacia p {
+  font-size: var(--text-sm, 0.875rem);
+  color: rgba(255, 255, 255, 0.3);
+  max-width: 400px;
+  margin: 0;
+  line-height: 1.7;
+}
+
+/* ==========================================
+   CONFIRMADA
+   ========================================== */
+.cesta-confirmada {
+  text-align: center;
+  padding: 6rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.cesta-confirmada .material-symbols-outlined {
+  font-size: 4rem;
+  color: #4ade80;
+}
+
+.cesta-confirmada h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+}
+
+.cesta-confirmada p {
+  font-size: var(--text-sm, 0.875rem);
+  color: rgba(255, 255, 255, 0.5);
+  max-width: 500px;
+  margin: 0;
+  line-height: 1.8;
+}
+
+/* ==========================================
+   GRID PRINCIPAL
+   ========================================== */
+.cesta-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .cesta-grid {
+    grid-template-columns: 1fr 400px;
+    gap: 2.5rem;
+  }
+}
+
+/* ==========================================
+   LISTA DE VEHÍCULOS
+   ========================================== */
+.cesta-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Tarjeta de vehículo en cesta */
+.cesta-item {
+  display: grid;
+  grid-template-columns: 140px 1fr auto;
+  gap: 1.25rem;
+  align-items: center;
+  background: rgba(10, 10, 10, 0.45);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 160, 23, 0.12);
+  border-radius: 1.5rem;
+  padding: 1.25rem;
+  transition: border-color 0.3s ease;
+  animation: cestaItemEntrada 0.4s ease forwards;
+}
+
+@keyframes cestaItemEntrada {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cesta-item:hover {
+  border-color: rgba(212, 160, 23, 0.25);
+}
+
+.cesta-item-imagen-wrap {
+  border-radius: 1rem;
+  overflow: hidden;
+  aspect-ratio: 16/10;
+  background: rgba(255, 255, 255, 0.04);
+  flex-shrink: 0;
+}
+
+.cesta-item-imagen {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+  filter: brightness(0.65);
+}
+
+.cesta-item:hover .cesta-item-imagen {
+  transform: scale(1.05);
+}
+
+.cesta-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.cesta-item-tipo {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  font-weight: 700;
+  color: var(--dorado);
+}
+
+.cesta-item-nombre {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cesta-item-precio {
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  font-weight: 700;
+  font-style: italic;
+  color: var(--dorado);
+  font-family: 'Playfair Display', serif;
+}
+
+.cesta-item-ver {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.3);
+  text-decoration: none;
+  transition: color 0.3s ease;
+  margin-top: 0.25rem;
+  display: inline-block;
+}
+
+.cesta-item-ver:hover {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.cesta-item-eliminar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  background: transparent;
+  color: rgba(239, 68, 68, 0.5);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+  align-self: center;
+}
+
+.cesta-item-eliminar:hover {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.5);
+  color: #f87171;
+}
+
+.cesta-item-eliminar .material-symbols-outlined {
+  font-size: 17px;
+}
+
+/* ==========================================
+   PANEL RESUMEN
+   ========================================== */
+.cesta-resumen-panel {
+  background: rgba(10, 10, 10, 0.55);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 160, 23, 0.18);
+  border-radius: 2rem;
+  padding: 2rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  position: sticky;
+  top: calc(var(--nav-h, 80px) + 1rem);
+}
+
+.cesta-resumen-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.cesta-resumen-titulo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+}
+
+.cesta-subrayado {
+  width: 64px;
+  height: 1px;
+  background: rgba(212, 160, 23, 0.5);
+}
+
+/* Totales */
+.cesta-totales {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.cesta-total-fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--text-xs, 0.75rem);
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.cesta-total-fila strong {
+  font-weight: 600;
+}
+
+.cesta-total-final {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 0.75rem;
+  margin-top: 0.25rem;
+  border-top: 1px solid rgba(212, 160, 23, 0.2);
+}
+
+.cesta-total-final-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.cesta-total-final-valor {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--dorado);
+}
+
+/* ==========================================
+   MÉTODOS DE PAGO
+   ========================================== */
+.cesta-metodo-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cesta-metodo-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.cesta-metodos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.cesta-metodo-opcion {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.9rem 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.cesta-metodo-opcion:hover {
+  border-color: rgba(212, 160, 23, 0.2);
+  background: rgba(212, 160, 23, 0.03);
+}
+
+.cesta-metodo-opcion input[type='radio'] {
+  display: none;
+}
+
+.cesta-metodo-opcion:has(input:checked) {
+  border-color: rgba(212, 160, 23, 0.45);
+  background: rgba(212, 160, 23, 0.07);
+}
+
+.cesta-metodo-icono {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.cesta-metodo-opcion:has(input:checked) .cesta-metodo-icono {
+  background: rgba(212, 160, 23, 0.15);
+  border-color: rgba(212, 160, 23, 0.3);
+  color: var(--dorado);
+}
+
+.cesta-metodo-icono .material-symbols-outlined {
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.cesta-metodo-opcion:has(input:checked)
+  .cesta-metodo-icono
+  .material-symbols-outlined {
+  color: var(--dorado);
+}
+
+.cesta-metodo-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.cesta-metodo-texto strong {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.cesta-metodo-texto small {
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.35);
+  letter-spacing: 0.05em;
+}
+
+/* ==========================================
+   AVISO LOGIN
+   ========================================== */
+.cesta-login-aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: rgba(212, 160, 23, 0.07);
+  border: 1px solid rgba(212, 160, 23, 0.2);
+  border-radius: 1rem;
+  font-size: var(--text-xs, 0.75rem);
+}
+
+.cesta-login-aviso .material-symbols-outlined {
+  font-size: 18px;
+  color: var(--dorado);
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.cesta-login-aviso p {
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0 0 0.4rem;
+  line-height: 1.5;
+}
+
+.cesta-login-enlace {
+  color: var(--dorado);
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  transition: opacity 0.3s ease;
+}
+
+.cesta-login-enlace:hover {
+  opacity: 0.8;
+}
+
+/* ==========================================
+   MENSAJES
+   ========================================== */
+.cesta-msg-error {
+  padding: 0.75rem 1rem;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  border-radius: 0.75rem;
+  color: #f87171;
+  font-size: var(--text-xs, 0.75rem);
+  font-weight: 600;
+}
+
+/* ==========================================
+   BOTONES
+   ========================================== */
+.cesta-btn-confirmar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 1rem 1.5rem;
+  background: linear-gradient(45deg, #b8880f, var(--dorado));
+  color: #121212;
+  font-size: var(--text-xs, 0.75rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  border: none;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-height: 52px;
+  font-family: inherit;
+  box-shadow: 0 8px 24px rgba(212, 160, 23, 0.2);
+}
+
+.cesta-btn-confirmar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(212, 160, 23, 0.35);
+}
+
+.cesta-btn-confirmar:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.cesta-btn-confirmar .material-symbols-outlined {
+  font-size: 18px;
+}
+
+.cesta-btn-primario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 2rem;
+  background: linear-gradient(45deg, #b8880f, var(--dorado));
+  color: #121212;
+  font-size: var(--text-xs, 0.75rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  text-decoration: none;
+  border-radius: 9999px;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 24px rgba(212, 160, 23, 0.2);
+}
+
+.cesta-btn-primario:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(212, 160, 23, 0.3);
+}
+
+.cesta-aviso-legal {
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.2);
+  line-height: 1.6;
+  text-align: center;
+  margin: 0;
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+@media (max-width: 768px) {
+  .cesta-main {
+    padding: 2rem 1.25rem 5rem;
+  }
+
+  .cesta-cabecera {
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+
+  .cesta-item {
+    grid-template-columns: 100px 1fr auto;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .cesta-resumen-panel {
+    position: static;
+    padding: 1.5rem 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .cesta-item {
+    grid-template-columns: 80px 1fr auto;
+    gap: 0.75rem;
+  }
+
+  .cesta-item-nombre {
+    font-size: 0.9rem;
+  }
+}
+
+/* Info método de pago dinámica */
+.cesta-info-metodo {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 1rem 1.1rem;
+  background: rgba(212, 160, 23, 0.05);
+  border: 1px solid rgba(212, 160, 23, 0.14);
+  border-radius: 1rem;
+  font-size: 0.82rem;
+}
+
+.cesta-info-metodo .material-symbols-outlined {
+  font-size: 20px;
+  color: var(--dorado);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.cesta-info-metodo strong {
+  display: block;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 0.3rem;
+  font-size: 0.85rem;
+}
+
+.cesta-info-metodo p {
+  color: rgba(255, 255, 255, 0.45);
+  line-height: 1.7;
+  margin: 0;
+  font-size: 0.78rem;
+}
+
+.cesta-info-aviso {
+  color: rgba(212, 160, 23, 0.7) !important;
+  margin-top: 0.4rem !important;
+  font-size: 0.72rem !important;
+}
+
+.cesta-pedido-num {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1rem;
+  background: rgba(212, 160, 23, 0.08);
+  border: 1px solid rgba(212, 160, 23, 0.2);
+  border-radius: 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--dorado);
+}
+
+.cesta-pedido-num .material-symbols-outlined {
+  font-size: 17px;
+}
+
+.cesta-email-aviso {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.cesta-email-aviso .material-symbols-outlined {
+  font-size: 15px;
+  color: var(--dorado);
+}
+
+/* ==========================================
+   FORMULARIO FINANCIACIÓN EN CESTA
+   ========================================== */
+.cesta-financiacion-form {
+  background: rgba(212, 160, 23, 0.04);
+  border: 1px solid rgba(212, 160, 23, 0.15);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cesta-fin-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.cesta-fin-label {
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.4);
+  font-weight: 700;
+}
+
+.cesta-fin-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.cesta-fin-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(212, 160, 23, 0.2);
+  border-radius: 0.65rem;
+  padding: 0.65rem 2.5rem 0.65rem 0.9rem;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.9rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.3s ease;
+  -moz-appearance: textfield;
+}
+
+.cesta-fin-input::-webkit-outer-spin-button,
+.cesta-fin-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+
+.cesta-fin-input:focus {
+  border-color: rgba(212, 160, 23, 0.5);
+}
+
+.cesta-fin-unidad {
+  position: absolute;
+  right: 0.9rem;
+  color: var(--dorado);
+  font-size: 0.85rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+/* Botones cuotas */
+.cesta-fin-cuotas {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.cesta-fin-cuota-btn {
+  padding: 0.4rem 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(212, 160, 23, 0.2);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.cesta-fin-cuota-btn:hover {
+  border-color: rgba(212, 160, 23, 0.4);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.cesta-fin-cuota-btn.activo {
+  background: var(--dorado);
+  border-color: var(--dorado);
+  color: #121212;
+}
+
+/* Resultado cuota */
+.cesta-fin-resultado {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.85rem 1rem;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.cesta-fin-resultado-label {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.35);
+  font-weight: 700;
+}
+
+.cesta-fin-resultado-valor {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-style: italic;
+  color: var(--dorado);
+  font-weight: 700;
+}
+
+.cesta-fin-resultado-nota {
+  font-size: 0.58rem;
+  color: rgba(255, 255, 255, 0.25);
+  font-style: italic;
+}
+
+/* ==========================================
+   ANIMACIONES CABECERA
+   ========================================== */
+@keyframes cestaEntradaIzquierda {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes cestaEntradaDerecha {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

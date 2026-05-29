@@ -1,0 +1,116 @@
+/* ==========================================
+   RESET
+   ========================================== */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   VARIABLES GLOBALES
+   ========================================== */
+:root {
+  --primario: #1a1c1e;
+  --carbon: #2c2f33;
+  --dorado: #d4a017;
+  --plateado: #e0e0e0;
+  --acento: #d4a017;
+  --pizarra-clara: #3d4148;
+  --gris-profundo: #1f2226;
+
+  /* Altura del nav — usada en dashboard y cualquier página con nav fixed */
+  --nav-h: 6.2rem;
+
+  /* Tipografía fluida */
+  --text-xs: clamp(0.625rem, 1.5vw, 0.75rem);
+  --text-sm: clamp(0.75rem, 2vw, 0.875rem);
+  --text-base: clamp(0.875rem, 2.5vw, 1rem);
+  --text-lg: clamp(1rem, 3vw, 1.25rem);
+  --text-xl: clamp(1.25rem, 4vw, 1.875rem);
+  --text-2xl: clamp(1.5rem, 5vw, 2.5rem);
+  --text-3xl: clamp(2rem, 6vw, 3rem);
+  --text-hero: clamp(3rem, 10vw, 10rem);
+
+  /* Espaciado consistente */
+  --espacio-xs: 0.5rem;
+  --espacio-sm: 1rem;
+  --espacio-md: 1.5rem;
+  --espacio-lg: 2.5rem;
+  --espacio-xl: 4rem;
+  --espacio-2xl: 7rem;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --nav-h: 9rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --nav-h: 6rem;
+  }
+}
+
+/* ==========================================
+   BASE HTML / BODY
+   ========================================== */
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  font-size: var(--text-base);
+  background: linear-gradient(
+    180deg,
+    var(--gris-profundo) 0%,
+    var(--pizarra-clara) 50%,
+    var(--gris-profundo) 100%
+  );
+  color: #f1f5f9;
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ==========================================
+   SELECCIÓN DE TEXTO
+   ========================================== */
+::selection {
+  background-color: rgba(212, 160, 23, 0.3);
+}
+
+/* ==========================================
+   ENLACES BASE
+   ========================================== */
+a {
+  text-decoration: none;
+  color: inherit;
+  outline: none;
+}
+
+/* ==========================================
+   IMÁGENES RESPONSIVE POR DEFECTO
+   ========================================== */
+img,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ==========================================
+   INPUTS BASE — evita zoom en iOS al enfocar
+   ========================================== */
+input,
+select,
+textarea,
+button {
+  font-family: inherit;
+  font-size: max(16px, 1em);
+}

@@ -1,0 +1,777 @@
+/* ==========================================
+   HERO SERVICIOS
+   ========================================== */
+.servicios-hero {
+  position: relative;
+  height: 60vh;
+  min-height: 350px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  padding-top: var(--nav-h);
+  background: radial-gradient(
+    ellipse at 100% 50%,
+    #0202020d 0%,
+    #1414148f 50%,
+    #05050571 100%
+  );
+}
+
+.servicios-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, rgba(0, 0, 0, 0.85) 0%, transparent 50%),
+    linear-gradient(to top, #050505 0%, transparent 35%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.servicios-hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 150px;
+  background: linear-gradient(to top, #05050599 0%, transparent 100%);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.servicios-hero-contenido {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.25rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.servicios-hero-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.servicios-hero-imagen {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.servicios-hero-img {
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 30px 50px rgba(0, 0, 0, 0.95));
+}
+
+@keyframes flotar {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.servicios-hero-titulo {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-weight: 300;
+  font-style: normal;
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.05em;
+}
+
+.servicios-hero-subtitulo {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.6);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 3.5rem;
+  line-height: 1.8;
+}
+
+.servicios-hero-subtitulo em {
+  font-style: italic;
+  color: rgba(208, 204, 204, 0.95) !important;
+  text-transform: none;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+}
+/* ==========================================
+   LOGO CON EFECTO AGUA
+   ========================================== */
+.servicios-hero-logo-bg {
+  position: absolute;
+  right: -5%;
+  top: -20%;
+  transform: rotate(-35deg);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.servicios-hero-logo-watermark {
+  width: 520px;
+  height: auto;
+  opacity: 0.22;
+}
+
+/* ==========================================
+   SECCIÓN SERVICIOS
+   ========================================== */
+.servicios-seccion {
+  padding-top: 0;
+  padding-bottom: 5rem;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+  margin-top: -3rem;
+  position: relative;
+  z-index: 20;
+}
+
+@media (min-width: 768px) {
+  .servicios-seccion {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.servicios-contenedor {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ==========================================
+   BENTO GRID
+   ========================================== */
+.servicios-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .servicios-grid {
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: 280px 180px;
+  }
+}
+
+/* ==========================================
+   TARJETAS BASE
+   ========================================== */
+.servicio-tarjeta {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: rgba(15, 14, 14, 0.886);
+  cursor: pointer;
+  text-align: left;
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+  min-height: 180px;
+}
+
+.servicio-tarjeta:hover {
+  border-color: rgba(212, 160, 23, 0.4);
+}
+
+.servicio-tarjeta.activo {
+  border-color: var(--dorado) !important;
+  box-shadow: 0 0 25px rgba(212, 160, 23, 0.15);
+}
+
+/* ==========================================
+   TAMAÑOS GRID DESKTOP
+   ========================================== */
+@media (min-width: 768px) {
+  .servicio-tarjeta--grande {
+    grid-column: span 7;
+    grid-row: span 1;
+  }
+
+  .servicio-tarjeta--mediana {
+    grid-column: span 5;
+    grid-row: span 1;
+  }
+
+  .servicio-tarjeta--pequeña {
+    grid-column: span 12;
+    grid-row: span 1;
+  }
+}
+
+/* ==========================================
+   IMAGEN
+   ========================================== */
+.servicio-tarjeta-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.55;
+  transition:
+    transform 0.7s ease,
+    opacity 0.4s ease;
+}
+
+.servicio-tarjeta:hover .servicio-tarjeta-img {
+  transform: scale(1.05);
+  opacity: 0.65;
+}
+
+/* ==========================================
+   OVERLAY
+   ========================================== */
+.servicio-tarjeta-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, transparent 60%);
+}
+
+/* ==========================================
+   CONTENIDO
+   ========================================== */
+.servicio-tarjeta-contenido {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  padding: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .servicio-tarjeta-contenido {
+    padding: 2rem;
+  }
+}
+
+.servicio-tarjeta-titulo {
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-weight: 400;
+  color: rgba(212, 160, 23, 0.9);
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.02em;
+}
+
+.servicio-tarjeta-texto {
+  font-size: var(--text-sm);
+  color: rgba(255, 255, 255, 0.5);
+  max-width: 30rem;
+  letter-spacing: 0.03em;
+  line-height: 1.7;
+}
+
+.servicio-tarjeta-icono {
+  display: none;
+}
+
+/* ==========================================
+   SECCIÓN FORMULARIO CITA
+   ========================================== */
+.cita-seccion {
+  position: relative;
+  min-height: 120vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5rem 1.25rem;
+}
+
+.cita-seccion::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 200px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.95) 100%
+  );
+  z-index: 1;
+}
+
+.cita-fondo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.cita-fondo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.5);
+}
+
+.cita-fondo-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.6) 0%,
+    transparent 25%
+  );
+}
+
+.cita-contenedor {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 800px;
+}
+
+.cita-panel {
+  background: rgba(10, 10, 10, 0.3);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 160, 23, 0.15);
+  border-radius: 2rem;
+  padding: 2rem 1.5rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+@media (min-width: 768px) {
+  .cita-panel {
+    padding: 3.5rem;
+  }
+}
+
+.cita-encabezado {
+  margin-bottom: 2rem;
+}
+
+.cita-titulo {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--dorado);
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.02em;
+}
+
+.cita-subtitulo {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.cita-servicio-seleccionado {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: rgba(212, 160, 23, 0.1);
+  border: 1px solid rgba(212, 160, 23, 0.3);
+  border-radius: 9999px;
+  padding: 0.4rem 1rem;
+  font-size: var(--text-sm);
+  color: var(--dorado);
+  margin-bottom: 2rem;
+}
+
+.cita-servicio-seleccionado .material-symbols-outlined {
+  font-size: 18px;
+}
+
+.cita-login-aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  margin-top: 1rem;
+}
+
+.cita-login-aviso .material-symbols-outlined {
+  color: var(--dorado);
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+.cita-login-texto {
+  font-size: var(--text-sm);
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 0.5rem;
+}
+
+.cita-login-enlace {
+  font-size: var(--text-sm);
+  color: var(--dorado);
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.cita-login-enlace:hover {
+  opacity: 0.8;
+}
+
+.cita-mensaje-ok {
+  background-color: rgba(34, 197, 94, 0.15);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  color: #4ade80;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  font-size: var(--text-sm);
+  margin-bottom: 1.5rem;
+  display: none;
+}
+
+.cita-mensaje-error {
+  background-color: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #f87171;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  font-size: var(--text-sm);
+  margin-bottom: 1.5rem;
+  display: none;
+}
+
+.cita-form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .cita-form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.cita-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.cita-label {
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 600;
+}
+
+.cita-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  color: white;
+  font-size: max(16px, 1rem);
+  padding: 0.75rem 0;
+  outline: none;
+  transition: border-color 0.3s ease;
+  appearance: none;
+  -webkit-appearance: none;
+  color-scheme: dark;
+}
+
+.cita-input:focus {
+  border-bottom-color: var(--dorado);
+}
+
+.cita-input::placeholder {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.cita-textarea {
+  resize: none;
+}
+
+.cita-form-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: flex-start;
+  margin-top: 2rem;
+}
+
+@media (min-width: 640px) {
+  .cita-form-footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.cita-usuario-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--text-sm);
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.cita-usuario-info .material-symbols-outlined {
+  font-size: 18px;
+  color: var(--dorado);
+}
+
+.cita-boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 2.5rem;
+  background: linear-gradient(45deg, #b8880f, var(--dorado));
+  color: #121212;
+  font-weight: 700;
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  border: none;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-height: 44px;
+  box-shadow: 0 10px 20px rgba(212, 160, 23, 0.2);
+  width: 100%;
+  justify-content: center;
+}
+
+@media (min-width: 640px) {
+  .cita-boton {
+    width: auto;
+  }
+}
+
+.cita-boton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 30px rgba(212, 160, 23, 0.3);
+}
+
+.cita-boton:active {
+  transform: scale(0.98);
+}
+
+.cita-boton .material-symbols-outlined {
+  font-size: 18px;
+  transition: transform 0.3s ease;
+}
+
+.cita-boton:hover .material-symbols-outlined {
+  transform: translateX(4px);
+}
+
+/* ==========================================
+   SELECTOR HORAS
+   ========================================== */
+.horas-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .horas-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+.hora-btn {
+  padding: 0.5rem 0.25rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: var(--text-xs);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+  min-height: 40px;
+}
+
+.hora-btn:hover:not(.hora-ocupada) {
+  border-color: var(--dorado);
+  color: var(--dorado);
+  background: rgba(212, 160, 23, 0.08);
+}
+
+.hora-btn.seleccionada {
+  background: var(--dorado);
+  border-color: var(--dorado);
+  color: #121212;
+  font-weight: 700;
+}
+
+.hora-btn:disabled,
+.hora-ocupada {
+  opacity: 0.2;
+  cursor: not-allowed;
+  border-color: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.02);
+  pointer-events: none;
+}
+
+.horas-cargando {
+  font-size: var(--text-sm);
+  color: rgba(255, 255, 255, 0.4);
+  padding: 0.5rem 0;
+}
+
+/* ==========================================
+   RESPONSIVE MÓVIL
+   ========================================== */
+@media (max-width: 768px) {
+  .servicios-hero {
+    height: 45vh;
+  }
+
+  .servicios-hero-subtitulo {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    margin-bottom: 2rem;
+  }
+
+  .servicios-hero-imagen {
+    display: none;
+  }
+
+  .servicios-hero-logo-bg {
+    right: -15%;
+    top: -10%;
+  }
+
+  .servicios-hero-logo-watermark {
+    width: 300px;
+  }
+
+  .servicio-tarjeta-texto {
+    display: none;
+  }
+}
+
+/* Banner vehículo desde detalle */
+.servicios-vehiculo-banner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(5, 5, 5, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(212, 160, 23, 0.2);
+  border-radius: 1rem;
+  padding: 0.9rem 1.25rem;
+  margin-bottom: 1.75rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.servicios-vehiculo-banner .material-symbols-outlined {
+  font-size: 20px;
+  color: var(--dorado);
+}
+.servicios-vehiculo-etiqueta {
+  display: block;
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.35);
+  font-weight: 700;
+}
+.servicios-vehiculo-nombre {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.85);
+}
+.servicios-vehiculo-volver {
+  margin-left: auto;
+  color: rgba(255, 255, 255, 0.3);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.servicios-vehiculo-volver:hover {
+  color: var(--dorado);
+}
+.cita-vehiculo-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.65rem;
+  padding: 0.5rem 0.85rem;
+}
+.cita-vehiculo-info .material-symbols-outlined {
+  font-size: 16px;
+  color: var(--dorado);
+}
+
+/* ==========================================
+   ANIMACION IMAGEN HERO
+   ========================================== */
+/* Hero animación */
+.hero-anim-img {
+  animation: heroEntradaImg 1.2s ease forwards;
+}
+
+.hero-anim-texto {
+  opacity: 0;
+  animation: heroEntradaTexto 0.8s ease 1.1s forwards;
+}
+
+@keyframes heroEntradaImg {
+  from {
+    opacity: 0;
+    transform: scale(0.85) rotate(-5deg);
+  }
+  to {
+    opacity: 0.15;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes heroEntradaTexto {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Contenedores animación */
+.anim-entrada {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+.anim-entrada.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
